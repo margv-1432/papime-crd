@@ -14,7 +14,7 @@ destino <- file.path(here, "F07-ksi.html")
 stopifnot(file.exists(insumo))
 datos <- read.csv(insumo, colClasses = "character", check.names = FALSE,
                   fileEncoding = "UTF-8", stringsAsFactors = FALSE)
-catalogo <- jsonlite::fromJSON(file.path(root, "datos/globales/estados-web.json"))$estados
+catalogo <- jsonlite::fromJSON(file.path(root, ".quarto/estados-web.json"))$estados
 stopifnot(nrow(catalogo) == 32L, !anyDuplicated(catalogo$cve_ent), setequal(datos$cve_ent, catalogo$cve_ent))
 datos$nombre <- catalogo$nombre[match(datos$cve_ent, catalogo$cve_ent)]
 stopifnot(nrow(datos) == 32L, !anyDuplicated(datos$cve_ent),

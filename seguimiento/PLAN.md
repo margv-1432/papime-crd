@@ -4,7 +4,7 @@
 
 Versión vigente en Quarto. B01 y B02 web se conservan; B03 continúa pendiente. El estado mantenido está en `seguimiento/ESTADO.md`.
 
-El documento rector se conserva en `bibliografia/manuscrito-base.pdf`. Los resúmenes de PAPIME_Mx y los materiales anteriores sirven como antecedentes. El repositorio de referencia es [postsocratico/papime-crd](https://github.com/postsocratico/papime-crd). La revisión de esta planeación corresponde a su rama main, commit `458257c3d7b69602560cbcaeb89fd0980297ad6b`.
+El documento rector se conserva en `bibliografia/manuscrito-base.pdf`. Los resúmenes de PAPIME_Mx y los materiales anteriores sirven como antecedentes. El commit `458257c3d7b69602560cbcaeb89fd0980297ad6b` corresponde al antecedente consultado en el repositorio original. Los bloques actuales parten de `b02-capitulo-i`, rama predeterminada del fork con la edición en Quarto.
 
 El trabajo se organiza en diez bloques amplios: preparación, un bloque por cada capítulo e integración final. El usuario encarga el bloque y el asistente coordina sus tareas internas hasta obtener un resultado completo y revisable. El alcance de cada bloque se mantiene a través de las sesiones que necesite.
 
@@ -189,6 +189,8 @@ La copia de trabajo está en `C:/Users/marce/Downloads/PAPIME/papime-crd`. El [R
 
 Cuando una base pasa a ser compartida, se mueve a `datos/globales/` y se modifican todos sus consumidores en el mismo cambio. El manifiesto identifica cada fuente una sola vez. Los generadores toman sus entradas de esas rutas y los HTML incorporan los datos necesarios para su consulta autónoma. Quarto ejecuta los generadores antes de renderizar. `web/` contiene la salida local derivada; el árbol versionado conserva fuentes y widgets.
 
+Todos los mapas estatales parten de `datos/globales/map_entidad_simp.gpkg`. Utiliza `CVE_ENT` para vincular datos por entidad y deriva las representaciones web durante la compilación. Registra los nuevos consumidores en `datos/uso-global.csv`.
+
 ## Cierre de sesiones y capítulos
 
 Una sesión termina con archivos guardados, fuentes y decisiones relevantes registradas y las comprobaciones realizadas descritas. El registro de estado identifica el bloque activo y el próximo trabajo concreto. El asistente mantendrá estos registros sin requerir que el usuario los redacte o reconstruya.
@@ -207,7 +209,7 @@ La continuidad descansará en los archivos del proyecto. Al abrir un chat se lee
 
 Instrucción de arranque sugerida para el nuevo chat:
 
-> Trabajaremos en el libro PAPIME, en `C:\Users\marce\Downloads\PAPIME\papime-crd`. Lee primero `seguimiento/PLAN.md`, `ESTADO.md` y `DECISIONES.md`, y después la guía editorial, la arquitectura y el cierre vigente. Utiliza el manuscrito rector identificado en esos archivos y retoma el punto de continuación registrado, sin repetir bloques aceptados. La prioridad absoluta es una narrativa natural, continua y variada, conforme a D23–D24; conserva los demás acuerdos bibliográficos y metodológicos. Publica exclusivamente en el fork `margv-1432/papime-crd`, con el original `postsocratico/papime-crd` sólo como consulta. Coordina y completa el trabajo autorizado, guarda versiones coherentes, comprueba la web y las interacciones y actualiza el estado. Concentra el desarrollo en HTML, retira las actividades finales y aplica los requisitos de selección y exploración de D25–D28. El cambio de bloque requiere una instrucción cuyo alcance lo comprenda.
+> Inicia el bloque [B03–B10] en `C:\Users\marce\Downloads\PAPIME\papime-crd`. Lee `seguimiento/PLAN.md`, `seguimiento/ESTADO.md` y `seguimiento/DECISIONES.md`, junto con la guía editorial y la arquitectura. Parte de la rama predeterminada `b02-capitulo-i` del fork `margv-1432/papime-crd` y reutiliza los avances comprobados. Edita el capítulo en Quarto y usa `datos/globales/map_entidad_simp.gpkg` para los mapas estatales. Conserva los acuerdos narrativos, bibliográficos y metodológicos. Desarrolla el entregable web del bloque, comprueba sus cifras e interacciones y guarda los resultados y el estado de continuidad en el fork. Mantén la ejecución dentro del bloque autorizado.
 
 Para continuar dentro de un bloque:
 

@@ -1,7 +1,7 @@
 """Genera F04 web autónoma a partir de los derivados congelados de B02.
 
 No descarga fuentes, recalcula agregados ni produce figuras estáticas.
-La geometría estatal compartida se conserva en datos/globales/estados-web.json.
+La cartografía web se deriva del GeoPackage global antes de generar el widget.
 """
 from pathlib import Path
 import base64, csv, hashlib, json
@@ -28,7 +28,7 @@ def main():
         hashes[filename] = hashlib.sha256(path.read_bytes()).hexdigest()
     assert all(len(tables[p]['rows']) == 32 for p in ('cobre', 'madera', 'pesca'))
     assert len(tables['cubierta']['rows']) == 183
-    states = json.loads((ROOT / 'datos/globales/estados-web.json').read_text(encoding='utf8'))
+    states = json.loads((ROOT / '.quarto/estados-web.json').read_text(encoding='utf8'))
     assert len(states['estados']) == 32
     assert {s['cve_ent'] for s in states['estados']} == {f'{n:02}' for n in range(1, 33)}
     payload = {'tables': tables, 'geometry': states, 'hashes': hashes}

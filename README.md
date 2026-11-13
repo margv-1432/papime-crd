@@ -13,7 +13,7 @@ Proyecto PAPIME. El [fork de trabajo](https://github.com/margv-1432/papime-crd) 
 
 ## Edición conjunta
 
-Edita el `.qmd` del capítulo desde una rama del fork y abre un pull request allí. Las citas usan claves de `bibliografia/bibliografia.bib`. Los cambios de una figura se hacen en su generador, plantilla o estilo y se versionan junto con el HTML resultante. Las modificaciones de una base compartida se comprueban en todos sus capítulos consumidores.
+Parte de `b02-capitulo-i`, la rama predeterminada del fork, para editar el `.qmd` del capítulo y abrir el pull request. Las citas usan claves de `bibliografia/bibliografia.bib`. Los cambios de una figura se hacen en su generador, plantilla o estilo y se versionan junto con el HTML resultante. Los mapas estatales parten de `datos/globales/map_entidad_simp.gpkg`. Las modificaciones de una base compartida se comprueban en todos sus capítulos consumidores.
 
 Quarto incluye en el libro la presentación, el capítulo I, el fragmento desarrollado de II.2 y las referencias. Los otros `.qmd` reservan el título y el lugar de los capítulos pendientes. Se incorporarán a `_quarto.yml` cuando tengan contenido revisado.
 

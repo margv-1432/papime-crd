@@ -1,6 +1,7 @@
 """Comprueba el libro compilado y la ubicación única de sus bases."""
 import csv
 import hashlib
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -58,15 +59,20 @@ def comprobar():
         comunes = list(csv.DictReader(stream))
     registrados = {fila["archivo"] for fila in comunes}
     assert registrados == {p.relative_to(datos).as_posix() for p in (datos / "globales").rglob("*") if p.is_file()}
+    catalogo = json.loads((RAIZ / ".quarto/estados-web.json").read_text(encoding="utf-8"))
+    assert catalogo["fuente"] == "datos/globales/map_entidad_simp.gpkg"
+    assert len(catalogo["estados"]) == 32
+    assert {x["cve_ent"] for x in catalogo["estados"]} == {f"{n:02}" for n in range(1, 33)}
     for fila in comunes:
         caps = set(fila["capitulos"].split(";"))
         assert len(caps) > 1, (fila, "La base global requiere varios consumidores")
         scripts = [RAIZ / ruta for ruta in fila["generadores"].split(";")]
         assert {p.parent.name.removeprefix("capitulo-") for p in scripts} == caps
-        nombre = Path(fila["archivo"]).name
         for script in scripts:
             codigo = script.read_text(encoding="utf-8")
-            assert nombre in codigo and "globales" in codigo, (script, fila["archivo"])
+            assert Path(fila["archivo"]).name in codigo or (
+                fila["archivo"] == "globales/map_entidad_simp.gpkg" and "estados-web.json" in codigo
+            ), (script, fila["archivo"])
     huellas = {}
     with (datos / "manifiesto.csv").open(encoding="utf-8", newline="") as stream:
         for fila in csv.DictReader(stream):

@@ -26,12 +26,19 @@ def firma(archivos):
 def main():
     env = entorno()
     previo = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.is_file() else {}
-    estado = {}
+    cartografia = RAIZ / "scripts/preparar_cartografia.R"
+    gpkg = RAIZ / "datos/globales/map_entidad_simp.gpkg"
+    catalogo = RAIZ / ".quarto/estados-web.json"
+    fuente = firma([cartografia, gpkg])
+    huella_catalogo = firma([catalogo]) if catalogo.is_file() else None
+    if "--forzar" in sys.argv or not huella_catalogo or previo.get("cartografia") != [fuente, huella_catalogo]:
+        ejecutar(env["PAPIME_RSCRIPT"], "--vanilla", cartografia, env=env)
+    estado = {"cartografia": [fuente, firma([catalogo])]}
     for capitulo, nombre, salidas in GENERADORES:
         carpeta = RAIZ / "plots" / capitulo
         script = carpeta / nombre
         productos = [carpeta / salida for salida in salidas]
-        entradas = [script, Path(__file__).resolve()]
+        entradas = [script, Path(__file__).resolve(), catalogo]
         for directorio in (RAIZ / "datos" / capitulo, RAIZ / "datos/globales", RAIZ / "estilos/widgets", carpeta / "plantillas"):
             entradas.extend(p for p in directorio.rglob("*") if p.is_file())
         actual = firma(entradas)

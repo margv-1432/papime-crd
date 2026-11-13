@@ -1,5 +1,12 @@
 # Registro de decisiones
 
+## Rama y cartografía estatal. 13 de noviembre de 2026
+
+| ID | Decisión | Alcance |
+|---|---|---|
+| D33 | `b02-capitulo-i` es la rama predeterminada del fork. Se eliminó `main` del fork por indicación del autor. | La edición en Quarto es el punto de partida para los bloques siguientes. El historial conserva las versiones de trabajo anteriores. |
+| D34 | `datos/globales/map_entidad_simp.gpkg` es la única fuente versionada de límites estatales para el libro. | Los mapas estatales reutilizan sus 32 claves. La compilación deriva un catálogo en el marco Lambert de los widgets actuales. Las capas temáticas conservan su geometría propia. |
+
 ## Organización y edición en Quarto. 6 de noviembre de 2026
 
 | ID | Decisión | Alcance |
